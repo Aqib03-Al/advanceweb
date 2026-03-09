@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec1313",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#120808",
+                    },
+                    fontFamily: { "display": ["Lexend", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Lexend', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+
+    <header class="flex items-center justify-between border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50 px-6 py-3 lg:px-20">
+        <div class="flex items-center gap-8">
+            <a href="/" class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-3xl font-bold">speed</span>
+                <h2 class="text-slate-900 dark:text-slate-100 text-xl font-extrabold tracking-tight italic uppercase">TurboTalk</h2>
+            </a>
+            <nav class="hidden md:flex items-center gap-6">
+                <a class="text-slate-700 dark:text-slate-300 text-sm font-bold hover:text-primary transition-colors" href="/">Home</a>
+                <% if (user) { %>
+                    <a class="text-slate-700 dark:text-slate-300 text-sm font-bold hover:text-primary transition-colors" href="/dashboard">Dashboard</a>
+                    <a class="text-slate-700 dark:text-slate-300 text-sm font-bold hover:text-primary transition-colors" href="/post/create">New Post</a>
+                <% } %>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <% if (user) { %>
+                <a href="/logout" class="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold h-10 px-4 rounded-lg flex items-center hover:bg-primary hover:text-white transition-all">
+                    LOGOUT
+                </a>
+            <% } else { %>
+                <a href="/login" class="text-slate-700 dark:text-slate-300 text-sm font-bold hover:text-primary px-4">Login</a>
+                <a href="/register" class="bg-primary text-white text-sm font-bold h-10 px-6 rounded-lg hover:brightness-110 transition-all shadow-lg shadow-primary/20 flex items-center">
+                    Register
+                </a>
+            <% } %>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 mt-4">
+        <% if (success_msg && success_msg.length > 0) { %>
+            <div class="bg-green-500 text-white p-4 rounded-lg mb-4 shadow-md font-bold text-sm">
+                <%= success_msg %>
+            </div>
+        <% } %>
+        <% if (error_msg && error_msg.length > 0) { %>
+            <div class="bg-primary text-white p-4 rounded-lg mb-4 shadow-md font-bold text-sm">
+                <%= error_msg %>
+            </div>
+        <% } %>
+    </div>
+
+    <main class="">
+        <%- body %>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 lg:px-20 border-t border-slate-800 mt-20">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 text-white">
+                <span class="material-symbols-outlined text-primary font-bold">speed</span>
+                <h2 class="text-xl font-black italic uppercase tracking-tighter">TurboTalk</h2>
+            </div>
+            <p class="text-xs font-medium tracking-wide">
+                © 2026 TurboTalk Media - COMSATS University
+            </p>
+            <div class="flex gap-6 text-xs font-bold uppercase tracking-widest">
+                <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+</body>
+</html>

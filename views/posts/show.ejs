@@ -1,0 +1,80 @@
+<head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+
+<div class="container max-w-30 mx-auto px-4 py-12">
+    
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <a href="/" class="group flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors">
+            <i class="fa-solid fa-chevron-left group-hover:-translate-x-1 transition-transform"></i> 
+            Back to Feed
+        </a>
+        
+        <div class="flex items-center gap-3 bg-slate-100 dark:bg-zinc-800 px-4 py-2 rounded-full border border-slate-200 dark:border-zinc-700">
+            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-[10px] text-white font-bold">
+                <%= post.author.username.charAt(0).toUpperCase() %>
+            </div>
+            <span class="text-[10px] font-black uppercase tracking-tight text-slate-700 dark:text-slate-300">
+                <%= post.author.username %> • <%= new Date(post.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %>
+            </span>
+        </div>
+    </div>
+
+    <header class="mb-10 text-center md:text-left">
+        <h1 class="text-4xl md:text-6xl font-black text-slate-900 dark:text-white uppercase italic tracking-tighter leading-none mb-4">
+            <%= post.title %>
+        </h1>
+        <div class="h-1.5 w-24 bg-primary rounded-full mx-auto md:mx-0"></div>
+    </header>
+
+    <div class="relative w-full aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden shadow-2xl mb-12 border border-slate-200 dark:border-zinc-800">
+        <img
+            src="/uploads/<%= post.image %>"
+            alt="<%= post.title %>"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+            onerror="this.src='/uploads/default.jpg'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+    </div>
+
+    <article class="prose prose-slate dark:prose-invert max-w-none mb-16">
+        <div class="text-slate-700 dark:text-slate-300 text-lg leading-relaxed font-medium">
+            <%- post.content %>
+        </div>
+    </article>
+
+    <div class="pt-10 border-t border-slate-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="flex items-center gap-4">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Share this story</p>
+            <div class="flex gap-2">
+                <button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-600 hover:text-primary transition-colors"><i class="fa-brands fa-x-twitter"></i></button>
+                <button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-600 hover:text-primary transition-colors"><i class="fa-brands fa-facebook-f"></i></button>
+            </div>
+        </div>
+
+        <% if (user && user.id == post.author._id) { %>
+            <div class="flex items-center gap-3">
+                <a href="/post/edit/<%= post._id %>" 
+                   class="flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-slate-300 font-black uppercase text-[10px] tracking-widest hover:bg-slate-100 dark:hover:bg-zinc-800 transition-all">
+                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                </a>
+                
+                <form action="/post/delete/<%= post._id %>" method="POST" class="inline">
+                    <button type="submit" 
+                            class="flex items-center gap-2 px-6 py-3 rounded-xl bg-red-50/50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 text-red-600 font-black uppercase text-[10px] tracking-widest hover:bg-red-600 hover:text-white transition-all"
+                            onclick="return confirm('Ready to scrap this story?')">
+                        <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
+                </form>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+    /* Styling Quill-generated HTML inside the article */
+    article p { margin-bottom: 1.5rem; }
+    article h2 { font-weight: 900; text-transform: uppercase; font-style: italic; color: #ec1313; margin-top: 2rem; }
+    article blockquote { border-left: 4px solid #ec1313; padding-left: 1.5rem; font-style: italic; color: #64748b; }
+</style>

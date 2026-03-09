@@ -1,0 +1,100 @@
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<div class="max-w-7xl mx-auto px-4 py-10">
+    
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+        <div>
+            <h1 class="text-4xl font-black text-slate-900 dark:text-white uppercase italic tracking-tighter">
+                Welcome back, <span class="text-primary"><%= user.username %>!</span> 👋
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 font-medium mt-1 uppercase text-xs tracking-[0.2em]">
+                Manage your garage and automotive stories
+            </p>
+        </div>
+        <a href="/post/create" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-red-700 text-white font-black py-4 px-8 rounded-xl shadow-xl shadow-primary/20 transition-all uppercase text-sm tracking-widest group">
+            <span class="material-symbols-outlined group-hover:rotate-90 transition-transform">add</span>
+            New Post
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-slate-100 dark:border-zinc-800 shadow-sm">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Stories</p>
+            <h3 class="text-3xl font-black text-slate-900 dark:text-white"><%= posts.length %></h3>
+        </div>
+    </div>
+
+    <% if (posts.length === 0) { %>
+        <div class="bg-white dark:bg-zinc-900 rounded-3xl border-2 border-dashed border-slate-200 dark:border-zinc-800 py-20 px-6 text-center">
+            <div class="w-20 h-20 bg-slate-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-4xl text-slate-400">no_photography</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white uppercase tracking-tight">Your garage is empty!</h3>
+            <p class="text-slate-500 dark:text-slate-400 mt-2 mb-8 max-w-sm mx-auto">You haven't shared any automotive stories yet. Start your engine by creating your first post.</p>
+            <a href="/post/create" class="text-primary font-black uppercase text-sm tracking-widest hover:underline italic">
+                Create First Post &rarr;
+            </a>
+        </div>
+    <% } else { %>
+        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-800/50">
+                            <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Media</th>
+                            <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Post Details</th>
+                            <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Created</th>
+                            <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-zinc-800">
+                        <% posts.forEach(post => { %>
+                            <tr class="group hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="w-20 h-14 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-zinc-200 shadow-sm">
+                                        <img
+                                            src="/uploads/<%= post.image %>"
+                                            alt="<%= post.title %>"
+                                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                            onerror="this.src='/uploads/default.jpg'"
+                                        />
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors"><%= post.title %></p>
+                                    <p class="text-[10px] font-medium text-slate-400 uppercase tracking-tighter">Automotive Story</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-xs font-bold text-slate-600 dark:text-slate-400 italic">
+                                        <%= new Date(post.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+                                    </p>
+                                </td>
+                                <td class="px-6 py-4">
+
+                                    <div class="flex items-center justify-end gap-2">
+    <a href="/post/<%= post._id %>" class="p-2 text-slate-700 hover:text-primary transition-colors" title="View">
+        <i class="fa-solid fa-eye text-lg"></i>
+    </a>
+    
+    <a href="/post/edit/<%= post._id %>" class="p-2 text-slate-700 hover:text-blue-600 transition-colors" title="Edit">
+        <i class="fa-solid fa-pen-to-square text-lg"></i>
+    </a>
+    
+    <form action="/post/delete/<%= post._id %>" method="POST" class="inline">
+        <button type="submit" class="p-2 text-slate-700 hover:text-red-600 transition-colors" onclick="return confirm('Are you sure you want to scrap this post?')" title="Delete">
+            <i class="fa-solid fa-trash text-lg"></i>
+        </button>
+    </form>
+</div>
+                                   
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <% } %>
+</div>

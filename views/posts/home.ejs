@@ -1,0 +1,106 @@
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec1313",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: { "display": ["Lexend", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+
+    <div class="home-container">
+        <% if (posts.length > 0) { %>
+            <div class="px-6 lg:px-20 py-6">
+                <div class="relative overflow-hidden rounded-xl min-h-[520px] flex items-end p-8 lg:p-16 shadow-2xl">
+                    <div class="absolute inset-0 z-0">
+                        <img class="w-full h-full object-cover" 
+                             src="/uploads/<%= posts[0].image %>" 
+                             onerror="this.src='/uploads/default.jpg'" 
+                             alt="<%= posts[0].title %>"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 max-w-2xl space-y-6">
+                        <span class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Featured Post</span>
+                        <h1 class="text-white text-4xl lg:text-6xl font-black leading-tight tracking-tighter">
+                            <%= posts[0].title %>
+                        </h1>
+                        <p class="text-slate-200 text-lg font-medium max-w-lg">
+                            <%= posts[0].content.replace(/<[^>]*>/g, '').substring(0, 120) %>...
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="/post/<%= posts[0]._id %>" class="bg-primary text-white px-8 py-3 rounded-lg font-bold text-base hover:scale-105 transition-transform inline-block">Read Full Story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+
+        <section class="px-6 lg:px-20 py-10">
+            <div class="flex items-center justify-between mb-8 border-b border-primary/10 pb-4">
+                <h2 class="text-2xl font-extrabold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">trending_up</span>
+                    Latest Stories
+                </h2>
+                <span class="text-slate-500 text-sm font-bold uppercase tracking-widest"><%= posts.length %> Posts Found</span>
+            </div>
+
+            <% if (posts.length === 0) { %>
+                <div class="text-center py-20 bg-slate-100 dark:bg-slate-900/50 rounded-2xl border-2 border-dashed border-slate-300">
+                    <span class="material-symbols-outlined text-6xl text-slate-300 mb-4">edit_note</span>
+                    <h3 class="text-2xl font-bold">No posts yet!</h3>
+                    <p class="text-slate-500 mb-6">Be the first to share a story with our community.</p>
+                    <a href="/register" class="bg-primary text-white px-6 py-2 rounded-lg font-bold hover:brightness-110">Create Account</a>
+                </div>
+            <% } else { %>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <% posts.forEach(post => { %>
+                        <div class="group cursor-pointer flex flex-col h-full">
+                            <div class="relative aspect-video rounded-xl overflow-hidden mb-4 shadow-lg border border-slate-200 dark:border-slate-800">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                                     src="/uploads/<%= post.image %>" 
+                                     onerror="this.src='/uploads/default.jpg'" 
+                                     alt="<%= post.title %>"/>
+                                <div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">NEWS</div>
+                            </div>
+                            
+                            <div class="flex flex-col flex-1">
+                                <p class="text-primary text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    ✍️ <%= post.author.username %> • <%= new Date(post.createdAt).toLocaleDateString() %>
+                                </p>
+                                <h3 class="font-bold text-xl leading-tight group-hover:text-primary transition-colors mb-3">
+                                    <%= post.title %>
+                                </h3>
+                                <p class="text-slate-500 text-sm line-clamp-3 mb-4">
+                                    <%= post.content.replace(/<[^>]*>/g, '').substring(0, 110) %>...
+                                </p>
+                                <div class="mt-auto">
+                                    <a href="/post/<%= post._id %>" class="text-primary font-black text-sm flex items-center gap-1 group-hover:gap-2 transition-all uppercase italic">
+                                      <span>Read More</span>  <i class="fa fa-arrow-right" aria-hidden="true"></i>
+
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+    </div>
+
+</body>
